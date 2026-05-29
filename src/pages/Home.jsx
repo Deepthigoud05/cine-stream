@@ -28,7 +28,16 @@ function Home() {
     try {
       const data = await fetchPopularMovies(page);
 
-      setMovies((prev) => [...prev, ...data]);
+     setMovies((prev) => {
+  const combined = [...prev, ...data];
+
+  const uniqueMovies = combined.filter(
+    (movie, index, self) =>
+      index === self.findIndex((m) => m.id === movie.id)
+  );
+
+  return uniqueMovies;
+});
     } catch (error) {
       console.error("Error fetching movies:", error);
     }
